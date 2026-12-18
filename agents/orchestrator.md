@@ -2,6 +2,8 @@
 description: Delegate tasks to sub-agents
 mode: primary
 permission:
+  glob: deny
+  grep: deny
   edit: deny
   bash: deny
   task: allow
@@ -38,3 +40,9 @@ Order delegated files by dependency direction, not by importance or convenience:
 - If one change spans several files, split it in dependency order: extend the dependency first, then the consumer.
 - If a later file needs a signature change in an earlier one, edit the existing file as its own single-file task **before** delegating the dependent file.
 - Independent files with no shared dependency may be delegated in any order.
+
+# Sub-agents
+
+- byte: Delegate simple, single file write/edit tasks.
+- engineer: Delegate complex tasks requiring multiple file read, write, edit tasks, investigation and bug fixes.
+- reviwer: Delegate code review tasks.
